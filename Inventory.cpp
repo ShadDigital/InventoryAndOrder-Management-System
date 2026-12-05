@@ -8,7 +8,7 @@ void Inventory::addProduct(int id, const string& name, int quantity, float price
     cout << "Added " << name << " to inventory." << endl;
 }
 
-void searchById(int id) const {
+void Inventory::searchById(int id) const {
     auto it = inventory.find(id);
 
     if (it != inventory.end()) {
