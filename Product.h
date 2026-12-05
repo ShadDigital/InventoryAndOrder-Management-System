@@ -3,6 +3,8 @@
 
 #include <string>
 
+using namespace std;
+
 class Product {
 private:
     int id;
@@ -11,12 +13,9 @@ private:
     float price;
 
 public:
-    Product(int productId, string productName, int productQty, float productPrice) {
-        id = productId;
-        name = productName;
-        quantity = productQty;
-        price = productPrice;
-    }
+    Product() = default;
+
+    Product(int productId, string productName, int productQty, float productPrice);
 
     string getName() const;
 

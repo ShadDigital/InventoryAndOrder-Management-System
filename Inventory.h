@@ -3,6 +3,7 @@
 
 #include <unordered_map>
 #include <iostream>
+#include "Product.h"
 
 using namespace std;
 
@@ -15,3 +16,5 @@ public:
 
     void searchById(int id) const;
 };
+
+#endif
