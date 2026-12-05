@@ -48,10 +48,10 @@ int main() {
             }
             case 3:
                 cout << "Exiting the program... Goodbye!" << endl;
-                sleep(1); // Pause for 1 second before exiting
+                sleep(0.5); // Pause for 0.5 seconds before exiting
                 break;
             default:
-                cout << "Invalid choice. Please try again." << endl;
+                cout << "\033[31mInvalid choice. Please try again.\033[0m" << endl;
         }
 
         cout << endl; // Add a newline for better readability

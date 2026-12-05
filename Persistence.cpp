@@ -3,6 +3,7 @@
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <unistd.h>
 
 #include "Product.h"
 #include "Inventory.h"
@@ -22,7 +23,7 @@ void Inventory::saveToFile() {
         file.close();
         cout << "Inventory saved successfully!" << endl;
     } else {
-        cerr << "ERROR: couldn't open file for saving." << endl;
+        cout << "\033[31mERROR: couldn't open file for saving.\033[0m" << endl;
     }
 }
 
@@ -60,4 +61,5 @@ Inventory::Inventory() {
 
 Inventory::~Inventory() {
     saveToFile();
+    sleep(1); // Pause for 1 second before exiting
 }
