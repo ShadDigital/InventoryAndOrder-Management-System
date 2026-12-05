@@ -21,6 +21,10 @@ public:
 
     int getQuantity() const;
 
+    int getId() const;
+
+    float getPrice() const;
+
     void display() const;
 };
 

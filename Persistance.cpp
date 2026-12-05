@@ -1,10 +1,15 @@
 #include <iostream>
+
+#include <fstream>
+#include <sstream>
+#include <string>
+
 #include "Product.h"
 #include "Inventory.h"
 
 using namespace std;
 
-void Persistance::saveToFile() {
+void Inventory::saveToFile() {
     ofstream file("inventory.csv");
 
     if (file.is_open()) {
@@ -21,7 +26,7 @@ void Persistance::saveToFile() {
     }
 }
 
-void Persistance::LoadFromFile() {
+void Inventory::loadFromFile() {
     ifstream file("inventory.csv");
 
     if (!file.is_open()) {
@@ -34,10 +39,10 @@ void Persistance::LoadFromFile() {
         stringstream ss(line);
         string idStr, name, qtyStr, priceStr;
 
-        getline(ss, idStr, ",");
-        getline(ss, name, ",");
-        getline(ss, qtyStr, ",");
-        getline(ss, priceStr, ",");
+        getline(ss, idStr, ',');
+        getline(ss, name, ',');
+        getline(ss, qtyStr, ',');
+        getline(ss, priceStr, ',');
 
         int id = stoi(idStr);
         int qty = stoi(qtyStr);
@@ -46,4 +51,13 @@ void Persistance::LoadFromFile() {
         inventory[id] = Product(id, name, qty, price);
     }
     file.close();
+}
+
+
+Inventory::Inventory() {
+    loadFromFile();
+}
+
+Inventory::~Inventory() {
+    saveToFile();
 }

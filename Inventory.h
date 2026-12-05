@@ -11,7 +11,15 @@ class Inventory {
 private:
     unordered_map<int, Product> inventory;
 
+    // Persistence methods
+    void saveToFile();
+
+    void loadFromFile();
+
 public:
+    Inventory();
+    ~Inventory();
+
     void addProduct(int id, const string& name, int quantity, float price);
 
     void searchById(int id) const;
