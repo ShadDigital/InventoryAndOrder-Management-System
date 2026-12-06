@@ -17,6 +17,8 @@ public:
 
     Product(int productId, string productName, int productQty, float productPrice);
 
+    void deductQuantity(int qty);
+
     string getName() const;
 
     int getQuantity() const;

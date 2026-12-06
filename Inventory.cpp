@@ -8,6 +8,27 @@ void Inventory::addProduct(int id, const string& name, int quantity, float price
     cout << "Added " << name << " to inventory." << endl;
 }
 
+void Inventory::deductProduct(int id, int qty) {
+    auto it = inventory.find(id);
+
+    if (it != inventory.end()) {
+        cout << "Product found: " << endl;
+
+        if (it->second.getQuantity() - qty >= 0) {
+
+            it->second.deductQuantity(qty);
+
+            cout << "Deducting " << qty << " number of units. New product info is below." << endl;
+
+            it->second.display();
+        } else {
+            cout << "\33[33mSomething weird has happened... Can't find that many units available?\33[0m" << endl;
+        }
+    } else {
+        cout << "\33[31mProduct with ID " << id << " not found.\33[0m" << endl;
+    }
+}
+
 void Inventory::searchById(int id) const {
     auto it = inventory.find(id);
 
@@ -16,6 +37,6 @@ void Inventory::searchById(int id) const {
         cout << "Product found: " << endl;
         it->second.display();
     } else {
-        cout << "Product with ID " << id << " not found." << endl;
+        cout << "\33[31mProduct with ID " << id << " not found.\33[0m" << endl;
     }
 }

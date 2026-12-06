@@ -11,6 +11,10 @@ Product::Product(int productId, string productName, int productQty, float produc
     price = productPrice;
 }
 
+void Product::deductQuantity(int qty) {
+    quantity -= qty;
+}
+
 string Product::getName() const {
     return name;
 }

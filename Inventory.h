@@ -22,6 +22,8 @@ public:
 
     void addProduct(int id, const string& name, int quantity, float price);
 
+    void deductProduct(int id, int qty);
+
     void searchById(int id) const;
 
     void displayLowStockReport(int threshold) const;

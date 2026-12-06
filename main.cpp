@@ -16,7 +16,8 @@ int main() {
         cout << "\n=== IMS Menu === " << endl;
         cout << "1. Add Product" << endl;
         cout << "2. Search Product by ID" << endl;
-        cout << "3. Exit" << endl;
+        cout << "3. Deduct Product by ID" << endl;
+        cout << "5. Exit" << endl;
         cout << "Enter your choice: ";
         cin >> choice;
 
@@ -46,7 +47,17 @@ int main() {
                 inventory.searchById(id);
                 break;
             }
-            case 3:
+            case 3: {
+                int id;
+                int qty;
+                cout << "Enter Product ID to search: ";
+                cin >> id;
+                cout << "Enter quantity sold: ";
+                cin >> qty;
+                inventory.deductProduct(id, qty);
+                break;
+            }
+            case 5:
                 cout << "Exiting the program... Goodbye!" << endl;
                 sleep(0.5); // Pause for 0.5 seconds before exiting
                 break;
@@ -55,7 +66,7 @@ int main() {
         }
 
         cout << endl; // Add a newline for better readability
-    } while (choice != 3);
+    } while (choice != 5);
 
     return 0;
 }
