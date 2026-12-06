@@ -57,6 +57,7 @@ void Inventory::loadFromFile() {
 
 Inventory::Inventory() {
     loadFromFile();
+    displayLowStockReport(5); // Display low stock report for items below 5 units
 }
 
 Inventory::~Inventory() {
