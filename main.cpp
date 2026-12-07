@@ -7,6 +7,8 @@
 using namespace std;
 
 int main() {
+    cout << "By: (ProgTerminal) Shadrack Vithanage Don\n" << endl;
+
     Inventory inventory;
     int choice;
 
@@ -17,6 +19,7 @@ int main() {
         cout << "1. Add Product" << endl;
         cout << "2. Search Product by ID" << endl;
         cout << "3. Deduct Product by ID" << endl;
+        cout << "4. Restock Product by ID" << endl;
         cout << "5. Exit" << endl;
         cout << "Enter your choice: ";
         cin >> choice;
@@ -55,6 +58,16 @@ int main() {
                 cout << "Enter quantity sold: ";
                 cin >> qty;
                 inventory.deductProduct(id, qty);
+                break;
+            }
+            case 4: {
+                int id;
+                int qty;
+                cout << "Enter Product ID to search: ";
+                cin >> id;
+                cout << "Enter quantity to restock: ";
+                cin >> qty;
+                inventory.restockProduct(id, qty);
                 break;
             }
             case 5:

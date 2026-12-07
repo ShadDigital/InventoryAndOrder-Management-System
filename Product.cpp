@@ -15,6 +15,10 @@ void Product::deductQuantity(int qty) {
     quantity -= qty;
 }
 
+void Product::restockQuantity(int qty) {
+    quantity += qty;
+}
+
 string Product::getName() const {
     return name;
 }

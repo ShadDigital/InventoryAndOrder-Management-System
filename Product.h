@@ -23,6 +23,8 @@ public:
 
     int getQuantity() const;
 
+    void restockQuantity(int qty);
+    
     int getId() const;
 
     float getPrice() const;
